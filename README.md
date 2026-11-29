@@ -17,7 +17,7 @@ Keep these six Git repositories as siblings in one workspace.
 
 ## Build and test with Docker
 
-Use the `arction-mvp` vehicle baseline branch and the `v0.1.0` toolchain release tag. Retain the `arction-model-v1.0.0` tags in each model repository so the source revisions are available to fresh checkouts. From the directory containing the six repositories, run the following commands.
+Check out the `v0.1.0` vehicle baseline and `v0.1.0` toolchain release tags in their respective repositories. Retain the `arction-model-v1.0.0` tags in each model repository so the source revisions are available to fresh checkouts. From the directory containing the six repositories, run the following commands.
 
 ```bash
 export ARCTION_TOOLCHAIN_VERSION=v0.1.0
@@ -30,7 +30,7 @@ docker compose -f ee-arch-toolchain/compose.yaml run --rm --entrypoint python ar
 
 The output includes `architecture.ir.json`, topology, sample DBC and ARXML artifacts, and `build.provenance.json` with selected revisions, toolchain versions and the declared release tag. Use a toolchain whose version labels match the vehicle lock and a new or empty output directory for each run. Compose defaults to UID and GID 1000. Set `ARCTION_UID` and `ARCTION_GID` if your workspace uses different ownership.
 
-Use `--worktree` on `validate` to preview local model edits. To prepare a new locked baseline, commit the vehicle manifest and any vehicle source edits first. Update package refs in the manifest when selecting revised packages, then run `arction lock` through Compose and commit the resulting `vehicle.lock.json`. Pass `--vehicle-revision` with the lock commit ID to replay from that committed vehicle snapshot.
+Use `--worktree` on `validate` to preview local model edits. To prepare a new locked baseline, commit the vehicle manifest and any vehicle source edits first. Update package refs in the manifest when selecting revised packages, then run `arction lock` through Compose and commit the resulting `vehicle.lock.json`. Release tags use the exact `v<major>.<minor>.<hotfix>` format and point to the approved vehicle commit containing the lock. Hosted CI selects that baseline with `ARCTION_VEHICLE_VERSION`, which defaults to `v0.1.0`.
 
 ## Review a change across repositories
 
@@ -39,7 +39,7 @@ The `arction-candidate-v2` branches contain a version 2 ADAS provider and a Body
 ```bash
 adas_revision="$(git -C ee-arch-domain-adas rev-parse arction-candidate-v2)"
 body_revision="$(git -C ee-arch-domain-body rev-parse arction-candidate-v2)"
-vehicle_revision="$(git -C ee-arch-vehicel-model1 rev-parse arction-mvp)"
+vehicle_revision="$(git -C ee-arch-vehicel-model1 rev-parse --verify 'refs/tags/v0.1.0^{commit}')"
 
 docker compose -f ee-arch-toolchain/compose.yaml run --rm arction validate \
   --vehicle-revision "$vehicle_revision" --candidate "adas=$adas_revision"
