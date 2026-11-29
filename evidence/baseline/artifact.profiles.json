@@ -1,0 +1,39 @@
+{
+  "arxml": {
+    "coverage": [
+      "SYSTEM-SIGNAL and I-SIGNAL pairs",
+      "fixed bit lengths",
+      "in-package system-signal references"
+    ],
+    "file": "vehicle.arxml",
+    "omissions": [
+      "PDU and frame mappings",
+      "system deployment",
+      "service definitions",
+      "data type configuration"
+    ],
+    "profile": "autosar-r24-11-signal-pairs/v1",
+    "schema": "AUTOSAR_00053.xsd"
+  },
+  "dbc": {
+    "coverage": [
+      "bus participants",
+      "standard 11-bit frame IDs",
+      "DLC",
+      "signal layout and endpoints"
+    ],
+    "files": {
+      "platform__body_can.dbc": "platform.body-can"
+    },
+    "profile": "classic-can-unsigned-le/v1"
+  },
+  "topology": {
+    "coverage": [
+      "ECUs",
+      "networks",
+      "connections"
+    ],
+    "file": "topology.svg",
+    "profile": "physical-topology/v1"
+  }
+}

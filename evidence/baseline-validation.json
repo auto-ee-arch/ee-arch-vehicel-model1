@@ -1,0 +1,38 @@
+{
+  "activePackages": {
+    "adas": {
+      "commit": "4781b2fa09e3a395d5e984379e2d88534d9d364c",
+      "files": [
+        "models/model.yaml"
+      ],
+      "repository": "ee-arch-domain-adas"
+    },
+    "body": {
+      "commit": "1435d6ff2389477794ec9dbe55d8d4bb713d30d0",
+      "files": [
+        "models/model.yaml"
+      ],
+      "repository": "ee-arch-domain-body"
+    },
+    "platform": {
+      "commit": "2c6b527be841330b2005ab277360a8680dd82128",
+      "files": [
+        "models/model.yaml"
+      ],
+      "repository": "ee-arch-platform"
+    },
+    "schema": {
+      "commit": "981f0f17d0b0b6fd9de0241e1ec763fc6d3f063b",
+      "files": [
+        "models/model.yaml",
+        "schema/model.schema.json"
+      ],
+      "repository": "ee-arch-schema"
+    }
+  },
+  "candidateRevisions": {},
+  "diagnostics": [],
+  "mode": "locked",
+  "status": "passed",
+  "vehicleRevision": "b978fedc895f999049bd0f4d5e78d7dd7a1a81a8"
+}

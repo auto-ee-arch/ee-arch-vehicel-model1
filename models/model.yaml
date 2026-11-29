@@ -1,0 +1,73 @@
+apiVersion: ee-arch/v1
+kind: Requirement
+metadata: {id: vehicle.door-status-requirement, owner: vehicle}
+spec:
+  text: The synthetic remote door-control feature shall trace its example status event to the Body service.
+---
+apiVersion: ee-arch/v1
+kind: Requirement
+metadata: {id: vehicle.motion-status-requirement, owner: vehicle}
+spec:
+  text: The synthetic Body feature shall consume the example motion status interface.
+---
+apiVersion: ee-arch/v1
+kind: Deployment
+metadata: {id: vehicle.body-deployment, owner: vehicle}
+spec:
+  componentRef: body.door-feature
+  ecuRef: platform.front-zone
+  cpuBudgetPercent: 5
+  memoryBudgetMiB: 64
+---
+apiVersion: ee-arch/v1
+kind: Deployment
+metadata: {id: vehicle.adas-deployment, owner: vehicle}
+spec:
+  componentRef: adas.motion-source
+  ecuRef: platform.central-hpc
+  cpuBudgetPercent: 10
+  memoryBudgetMiB: 128
+---
+apiVersion: ee-arch/v1
+kind: CommunicationBinding
+metadata: {id: vehicle.door-status-binding, owner: vehicle}
+spec:
+  serviceRef: body.door-status
+  networkRef: platform.vehicle-ethernet
+  serviceId: 2305
+---
+apiVersion: ee-arch/v1
+kind: CommunicationBinding
+metadata: {id: vehicle.motion-status-binding, owner: vehicle}
+spec:
+  serviceRef: adas.motion-status
+  networkRef: platform.vehicle-ethernet
+  serviceId: 2306
+---
+apiVersion: ee-arch/v1
+kind: Frame
+metadata: {id: vehicle.example-status-frame, owner: vehicle}
+spec:
+  networkRef: platform.body-can
+  canId: 1280
+  dlc: 2
+  transmitterRef: platform.front-zone
+  receiverRefs: [platform.central-hpc]
+---
+apiVersion: ee-arch/v1
+kind: Signal
+metadata: {id: vehicle.example-door-status, owner: vehicle}
+spec:
+  frameRef: vehicle.example-status-frame
+  typeRef: shared.boolean
+  startBit: 0
+  bitLength: 1
+---
+apiVersion: ee-arch/v1
+kind: Signal
+metadata: {id: vehicle.example-status-counter, owner: vehicle}
+spec:
+  frameRef: vehicle.example-status-frame
+  typeRef: shared.uint8
+  startBit: 8
+  bitLength: 8

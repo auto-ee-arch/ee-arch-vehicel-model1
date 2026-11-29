@@ -1,0 +1,146 @@
+{
+  "activePackages": {
+    "adas": {
+      "commit": "4781b2fa09e3a395d5e984379e2d88534d9d364c",
+      "files": [
+        "models/model.yaml"
+      ],
+      "repository": "ee-arch-domain-adas"
+    },
+    "body": {
+      "commit": "1435d6ff2389477794ec9dbe55d8d4bb713d30d0",
+      "files": [
+        "models/model.yaml"
+      ],
+      "repository": "ee-arch-domain-body"
+    },
+    "platform": {
+      "commit": "2c6b527be841330b2005ab277360a8680dd82128",
+      "files": [
+        "models/model.yaml"
+      ],
+      "repository": "ee-arch-platform"
+    },
+    "schema": {
+      "commit": "981f0f17d0b0b6fd9de0241e1ec763fc6d3f063b",
+      "files": [
+        "models/model.yaml",
+        "schema/model.schema.json"
+      ],
+      "repository": "ee-arch-schema"
+    }
+  },
+  "candidateRevisions": {},
+  "format": "arction/v1",
+  "lockedInputs": {
+    "format": "arction/lock/v1",
+    "manifest": {
+      "format": "arction/v1",
+      "packages": {
+        "adas": {
+          "models": [
+            "models/model.yaml"
+          ],
+          "namespace": "adas",
+          "ref": "refs/tags/arction-model-v1.0.0",
+          "repository": "ee-arch-domain-adas"
+        },
+        "body": {
+          "models": [
+            "models/model.yaml"
+          ],
+          "namespace": "body",
+          "ref": "refs/tags/arction-model-v1.0.0",
+          "repository": "ee-arch-domain-body"
+        },
+        "platform": {
+          "models": [
+            "models/model.yaml"
+          ],
+          "namespace": "platform",
+          "ref": "refs/tags/arction-model-v1.0.0",
+          "repository": "ee-arch-platform"
+        },
+        "schema": {
+          "models": [
+            "models/model.yaml"
+          ],
+          "namespace": "shared",
+          "ref": "refs/tags/arction-model-v1.0.0",
+          "repository": "ee-arch-schema",
+          "schema": "schema/model.schema.json"
+        }
+      },
+      "variant": "demo",
+      "vehicle": "synthetic-zonal",
+      "vehicleModels": {
+        "models": [
+          "models/model.yaml"
+        ],
+        "namespace": "vehicle"
+      }
+    },
+    "packages": {
+      "adas": {
+        "commit": "4781b2fa09e3a395d5e984379e2d88534d9d364c",
+        "files": [
+          "models/model.yaml"
+        ],
+        "repository": "ee-arch-domain-adas"
+      },
+      "body": {
+        "commit": "1435d6ff2389477794ec9dbe55d8d4bb713d30d0",
+        "files": [
+          "models/model.yaml"
+        ],
+        "repository": "ee-arch-domain-body"
+      },
+      "platform": {
+        "commit": "2c6b527be841330b2005ab277360a8680dd82128",
+        "files": [
+          "models/model.yaml"
+        ],
+        "repository": "ee-arch-platform"
+      },
+      "schema": {
+        "commit": "981f0f17d0b0b6fd9de0241e1ec763fc6d3f063b",
+        "files": [
+          "models/model.yaml",
+          "schema/model.schema.json"
+        ],
+        "repository": "ee-arch-schema"
+      }
+    },
+    "toolchain": {
+      "libraries": {
+        "PyYAML": "6.0.3",
+        "attrs": "26.1.0",
+        "jsonschema": "4.26.0",
+        "jsonschema-specifications": "2025.9.1",
+        "referencing": "0.37.0",
+        "rpds-py": "2026.9.1",
+        "typing-extensions": "4.16.0"
+      },
+      "python": "3.12.16",
+      "version": "0.1.0"
+    },
+    "vehicleSources": {
+      "commit": "f4126d417ff655bc57c82baecfa70014499062f8",
+      "files": [
+        "models/model.yaml"
+      ]
+    }
+  },
+  "mode": "locked",
+  "outputs": [
+    "architecture.ir.json",
+    "artifact.profiles.json",
+    "platform__body_can.dbc",
+    "topology.svg",
+    "vehicle.arxml"
+  ],
+  "toolchainRevision": "4b09a04661ad361782320fbb4d83e24c58578062",
+  "variant": "demo",
+  "vehicle": "synthetic-zonal",
+  "vehicleRevision": "b978fedc895f999049bd0f4d5e78d7dd7a1a81a8"
+}
