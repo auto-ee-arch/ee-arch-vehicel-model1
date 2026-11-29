@@ -17,25 +17,25 @@ jobs:
     name: Architecture gate
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      ARCTION_TOOLCHAIN_VERSION: ${{ vars.ARCTION_TOOLCHAIN_VERSION || 'v0.1.0' }}
     steps:
-      - name: Check trusted toolchain revision
+      - name: Check trusted toolchain version
         shell: bash
-        env:
-          ARCTION_TOOLCHAIN_SHA: ${{ vars.ARCTION_TOOLCHAIN_COMMIT }}
         run: |
-          if [[ ! "$ARCTION_TOOLCHAIN_SHA" =~ ^[0-9a-f]{40}$ ]]; then
-            echo 'Set ARCTION_TOOLCHAIN_COMMIT to a full Git commit SHA.' >&2
+          if [[ ! "$ARCTION_TOOLCHAIN_VERSION" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo 'Set ARCTION_TOOLCHAIN_VERSION to a release tag such as v0.1.0.' >&2
             exit 2
           fi
       - name: Check out the trusted toolchain
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@v4.2.2
         with:
           repository: ${{ github.repository_owner }}/ee-arch-toolchain
-          ref: ${{ vars.ARCTION_TOOLCHAIN_COMMIT }}
+          ref: refs/tags/${{ env.ARCTION_TOOLCHAIN_VERSION }}
           path: ee-arch-toolchain
           persist-credentials: false
       - uses: ./ee-arch-toolchain/.github/actions/architecture-gate
         with:
           vehicle-commit: ${{ vars.ARCTION_VEHICLE_COMMIT }}
-          toolchain-commit: ${{ vars.ARCTION_TOOLCHAIN_COMMIT }}
+          toolchain-version: ${{ env.ARCTION_TOOLCHAIN_VERSION }}
           candidates: ${{ inputs.candidates || '' }}
