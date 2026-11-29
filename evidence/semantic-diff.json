@@ -1,0 +1,64 @@
+{
+  "changes": [
+    {
+      "change": "modified",
+      "id": "adas.motion-status",
+      "properties": [
+        {
+          "after": [
+            {
+              "name": "MotionStatus",
+              "typeRef": "shared.uint16"
+            }
+          ],
+          "before": [
+            {
+              "name": "MotionStatus",
+              "typeRef": "shared.uint8"
+            }
+          ],
+          "change": "modified",
+          "property": "/spec/events"
+        },
+        {
+          "after": "2.0.0",
+          "before": "1.0.0",
+          "change": "modified",
+          "property": "/spec/version"
+        }
+      ]
+    },
+    {
+      "change": "modified",
+      "id": "body.door-feature",
+      "properties": [
+        {
+          "after": [
+            {
+              "serviceRef": "adas.motion-status",
+              "version": "2.0.0"
+            }
+          ],
+          "before": [
+            {
+              "serviceRef": "adas.motion-status",
+              "version": "1.0.0"
+            }
+          ],
+          "change": "modified",
+          "property": "/spec/requires"
+        }
+      ]
+    }
+  ],
+  "context": [],
+  "diffVersion": "1",
+  "impact": {
+    "potentiallyAffectedIds": [
+      "adas.motion-source",
+      "vehicle.adas-deployment",
+      "vehicle.body-deployment",
+      "vehicle.motion-status-binding"
+    ]
+  }
+}

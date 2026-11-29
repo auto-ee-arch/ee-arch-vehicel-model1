@@ -1,0 +1,11 @@
+VERSION "Arction synthetic classic CAN 1"
+
+NS_ :
+
+BS_:
+
+BU_: platform__central_hpc platform__front_zone
+
+BO_ 1280 vehicle__example_status_frame: 2 platform__front_zone
+ SG_ vehicle__example_door_status : 0|1@1+ (1,0) [0|1] "" platform__central_hpc
+ SG_ vehicle__example_status_counter : 8|8@1+ (1,0) [0|255] "" platform__central_hpc

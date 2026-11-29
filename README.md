@@ -20,7 +20,7 @@ Keep these six Git repositories as siblings in one workspace.
 Use the `arction-mvp` vehicle baseline branch. Retain the `arction-model-v1.0.0` tags in each model repository so the source revisions are available to fresh checkouts. From the directory containing the six repositories, run the following commands.
 
 ```bash
-docker compose -f ee-arch-toolchain/compose.yaml build arction
+BUILDX_NO_DEFAULT_ATTESTATIONS=1 docker compose -f ee-arch-toolchain/compose.yaml build arction
 docker compose -f ee-arch-toolchain/compose.yaml run --rm arction build --locked \
   --out ee-arch-vehicel-model1/build/baseline
 docker compose -f ee-arch-toolchain/compose.yaml run --rm --entrypoint python arction \
@@ -53,4 +53,4 @@ docker compose -f ee-arch-toolchain/compose.yaml run --rm arction diff \
   ee-arch-vehicel-model1/build/corrected/architecture.ir.json
 ```
 
-See the [GitHub Actions setup](../ee-arch-toolchain/docs/github-actions.md) and [artifact profiles and verification](../ee-arch-toolchain/docs/artifact-profiles.md).
+See the [local MVP evidence](evidence/README.md), [GitHub Actions setup](../ee-arch-toolchain/docs/github-actions.md), and [artifact profiles and verification](../ee-arch-toolchain/docs/artifact-profiles.md).
