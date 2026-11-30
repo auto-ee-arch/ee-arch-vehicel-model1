@@ -1,4 +1,4 @@
-format: arction/v1
+format: arction/v2
 vehicle: synthetic-zonal
 variant: demo
 vehicleModels:
@@ -8,21 +8,21 @@ packages:
   schema:
     repository: ee-arch-schema
     namespace: shared
-    ref: refs/tags/arction-model-v1.0.0
+    version: v1.0.0
     models: [models/model.yaml]
     schema: schema/model.schema.json
   platform:
     repository: ee-arch-platform
     namespace: platform
-    ref: refs/tags/arction-model-v1.0.0
+    version: v1.0.0
     models: [models/model.yaml]
   body:
     repository: ee-arch-domain-body
     namespace: body
-    ref: refs/tags/arction-model-v1.0.0
+    version: v1.0.0
     models: [models/model.yaml]
   adas:
     repository: ee-arch-domain-adas
     namespace: adas
-    ref: refs/tags/arction-model-v1.0.0
+    version: v1.0.0
     models: [models/model.yaml]
