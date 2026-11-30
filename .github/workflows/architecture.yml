@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       candidates:
-        description: JSON object mapping package keys to full candidate Git commit SHAs
+        description: JSON object mapping package keys to candidate release versions
         required: true
         type: string
 
@@ -18,19 +18,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      ARCTION_TOOLCHAIN_VERSION: ${{ vars.ARCTION_TOOLCHAIN_VERSION || 'v0.1.0' }}
-      ARCTION_VEHICLE_VERSION: ${{ vars.ARCTION_VEHICLE_VERSION || 'v0.1.0' }}
+      ARCTION_TOOLCHAIN_VERSION: ${{ vars.ARCTION_TOOLCHAIN_VERSION || 'v0.2.0' }}
+      ARCTION_VEHICLE_VERSION: ${{ vars.ARCTION_VEHICLE_VERSION || 'v0.2.0' }}
     steps:
       - name: Check release versions
         shell: bash
         run: |
           version_pattern='^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
           if [[ ! "$ARCTION_TOOLCHAIN_VERSION" =~ $version_pattern ]]; then
-            echo 'Set ARCTION_TOOLCHAIN_VERSION to a release tag such as v0.1.0.' >&2
+            echo 'Set ARCTION_TOOLCHAIN_VERSION to a release tag such as v0.2.0.' >&2
             exit 2
           fi
           if [[ ! "$ARCTION_VEHICLE_VERSION" =~ $version_pattern ]]; then
-            echo 'Set ARCTION_VEHICLE_VERSION to a release tag such as v0.1.0.' >&2
+            echo 'Set ARCTION_VEHICLE_VERSION to a release tag such as v0.2.0.' >&2
             exit 2
           fi
       - name: Check out the trusted toolchain
@@ -40,16 +40,8 @@ jobs:
           ref: refs/tags/${{ env.ARCTION_TOOLCHAIN_VERSION }}
           path: ee-arch-toolchain
           persist-credentials: false
-      - name: Check out the accepted vehicle release
-        id: vehicle
-        uses: actions/checkout@v4.2.2
-        with:
-          repository: ${{ github.repository_owner }}/ee-arch-vehicel-model1
-          ref: refs/tags/${{ env.ARCTION_VEHICLE_VERSION }}
-          path: ee-arch-vehicel-model1
-          persist-credentials: false
       - uses: ./ee-arch-toolchain/.github/actions/architecture-gate
         with:
-          vehicle-commit: ${{ steps.vehicle.outputs.commit }}
+          vehicle-version: ${{ env.ARCTION_VEHICLE_VERSION }}
           toolchain-version: ${{ env.ARCTION_TOOLCHAIN_VERSION }}
           candidates: ${{ inputs.candidates || '' }}

@@ -1,40 +1,40 @@
 {
-  "format": "arction/lock/v1",
+  "format": "arction/lock/v2",
   "manifest": {
-    "format": "arction/v1",
+    "format": "arction/v2",
     "packages": {
       "adas": {
         "models": [
           "models/model.yaml"
         ],
         "namespace": "adas",
-        "ref": "refs/tags/arction-model-v1.0.0",
-        "repository": "ee-arch-domain-adas"
+        "repository": "ee-arch-domain-adas",
+        "version": "v1.0.0"
       },
       "body": {
         "models": [
           "models/model.yaml"
         ],
         "namespace": "body",
-        "ref": "refs/tags/arction-model-v1.0.0",
-        "repository": "ee-arch-domain-body"
+        "repository": "ee-arch-domain-body",
+        "version": "v1.0.0"
       },
       "platform": {
         "models": [
           "models/model.yaml"
         ],
         "namespace": "platform",
-        "ref": "refs/tags/arction-model-v1.0.0",
-        "repository": "ee-arch-platform"
+        "repository": "ee-arch-platform",
+        "version": "v1.0.0"
       },
       "schema": {
         "models": [
           "models/model.yaml"
         ],
         "namespace": "shared",
-        "ref": "refs/tags/arction-model-v1.0.0",
         "repository": "ee-arch-schema",
-        "schema": "schema/model.schema.json"
+        "schema": "schema/model.schema.json",
+        "version": "v1.0.0"
       }
     },
     "variant": "demo",
@@ -48,33 +48,33 @@
   },
   "packages": {
     "adas": {
-      "commit": "4781b2fa09e3a395d5e984379e2d88534d9d364c",
       "files": [
         "models/model.yaml"
       ],
-      "repository": "ee-arch-domain-adas"
+      "repository": "ee-arch-domain-adas",
+      "version": "v1.0.0"
     },
     "body": {
-      "commit": "1435d6ff2389477794ec9dbe55d8d4bb713d30d0",
       "files": [
         "models/model.yaml"
       ],
-      "repository": "ee-arch-domain-body"
+      "repository": "ee-arch-domain-body",
+      "version": "v1.0.0"
     },
     "platform": {
-      "commit": "2c6b527be841330b2005ab277360a8680dd82128",
       "files": [
         "models/model.yaml"
       ],
-      "repository": "ee-arch-platform"
+      "repository": "ee-arch-platform",
+      "version": "v1.0.0"
     },
     "schema": {
-      "commit": "981f0f17d0b0b6fd9de0241e1ec763fc6d3f063b",
       "files": [
         "models/model.yaml",
         "schema/model.schema.json"
       ],
-      "repository": "ee-arch-schema"
+      "repository": "ee-arch-schema",
+      "version": "v1.0.0"
     }
   },
   "toolchain": {
@@ -88,10 +88,9 @@
       "typing-extensions": "4.16.0"
     },
     "python": "3.12.16",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "vehicleSources": {
-    "commit": "f4126d417ff655bc57c82baecfa70014499062f8",
     "files": [
       "models/model.yaml"
     ]
